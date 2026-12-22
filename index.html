@@ -741,6 +741,11 @@ html:has(#postcard[open]){overflow:hidden}
  #postcard .guest-form{padding-block:3px}
 }
 .title .line>[data-swap],.title .line:first-child>*{display:inline-block}
+/* Keep the italic A's left overhang inside its box. */
+.title > .line:first-child > em {
+  padding-inline-start:.125em;
+  margin-inline-start:-.125em;
+}
 .title .line,.title .line>*{filter:none}
 .reel-wrap .reel,.reel-wrap .tile{cursor:grab;user-select:none;-webkit-user-select:none}
 .reel-wrap .dragging,.reel-wrap .dragging *{cursor:grabbing}
@@ -3146,8 +3151,13 @@ for(const el of focusTargets){
  }
  if(!motion.matches&&Element.prototype.animate){
    const greeting=document.querySelector('.title .line:first-child');
-   [greeting,...rows].forEach((r,i)=>{
-     const intro=animateParts(Array.from(r.children),false,90+i*235);
+   const greetingIntro=greeting.animate(
+     [{opacity:0},{opacity:1}],
+     {duration:520,delay:90,fill:'both',easing:'ease-out'}
+   );
+   greetingIntro.finished.then(()=>greetingIntro.cancel(),()=>{});
+   rows.forEach((r,i)=>{
+     const intro=animateParts(Array.from(r.children),false,325+i*235);
      for(const a of intro)a.finished.then(()=>a.cancel(),()=>{});
    });
  }
