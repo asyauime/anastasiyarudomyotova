@@ -2819,15 +2819,6 @@ html:not(.review-pick,.review-edit) #projects .artboard[data-case-hover] .case-c
 
 .showcase .project-cover::before { content:none; }
 
-.showcase.soon .project-cover::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:2;
-  background:color-mix(in srgb,var(--ink) 14%,transparent);
-  pointer-events:none;
-}
-
 .showcase.soon .case-status {
   position:absolute;
   z-index:3;
@@ -2990,7 +2981,7 @@ html:not(.review-pick,.review-edit) #projects .artboard[data-case-hover] .case-c
   <button type="button" class="portfolio-menu-button" aria-expanded="false" aria-controls="portfolio-nav" data-ui-button="quiet">Меню</button>
   <nav class="portfolio-nav" id="portfolio-nav" aria-label="Основная навигация">
     <a href="#projects">Проекты</a>
-    <a href="#about">Обо мне</a>
+    <a href="about.html">Обо мне</a>
     <a href="#contacts">Контакты</a>
   </nav>
 </header>
