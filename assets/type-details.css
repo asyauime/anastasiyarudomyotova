@@ -1,0 +1,51 @@
+:root {
+  --leading-body: 1.45;
+  --leading-label: 1.3;
+  --leading-compact: 1.25;
+  --leading-heading: 1.1;
+}
+.production-bonus .chat :is(.chat__title,.chat__msg) { line-height: 1.35; }
+
+/* Regular reading text at 16px. Keep the distinct weight of inline emphasis. */
+#about .about-copy .about-aside,
+#projects .production-bonus .bonus__lead,
+#results .project-result dt,
+#faq :is(.muted,.questions details p,.questions details p a),
+.drawing p,
+main.about :is(.body,.guest .guest-intro p),
+main.story .iter p.chat__msg,
+#postcard :is(.guest-lede,#guest-note) {
+  line-height: var(--leading-body);
+}
+.case-content :is(
+  p.site-text.site-styles-preset-z6aizh,
+  p.site-text:not([class*="site-styles-preset-"])
+) {
+  line-height: var(--leading-body);
+}
+
+#footer .signature,
+main.about :is(.supporting,.tag,.guest-board .guest-caption),
+.site-hewisq-container p.site-text,
+body[data-page="not-found"] :is(.tag,.projects-label,.project p,.footer) {
+  line-height: var(--leading-label);
+}
+
+/* Adjacent 12–13px labels use the existing compact scale for their layout. */
+#about .badge .badge-person small,
+#about .badge .badge-specialty > span,
+#about .badge .badge-actions > [data-ui-button],
+#postcard :is(.guest-dice,.motif)[data-ui-button] {
+  line-height: var(--leading-compact);
+}
+@media (min-width: 371px) {
+  #about .badge .badge-person small { font-size: 13px; }
+}
+@media (max-width: 370px) {
+  #about .badge .badge-specialty > span { font-size: 12px; }
+}
+
+/* At this breakpoint the story title and the site's section headings are both 32px. */
+@media (max-width: 809.98px) {
+  main.story .display-h2 { line-height: var(--leading-heading); }
+}
