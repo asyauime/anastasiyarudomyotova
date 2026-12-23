@@ -2488,24 +2488,30 @@ main.about {
   font:400 14px/1.3 Onest,sans-serif;
   color:var(--page-muted);
 }
-#concepts .reel:not(.dragging) .tile:focus-visible .concept-stage { background:var(--page-surface); }
-#concepts .reel:not(.dragging) .tile:focus-visible .concept-image {
+#concepts .reel:not(.dragging):not(:has(.tile:hover)) .tile:focus-visible .concept-stage { background:var(--page-surface); }
+#concepts .reel:not(.dragging):not(:has(.tile:hover)) .tile:focus-visible .concept-image {
   transform:scale(1.08);
   border-radius:16px;
 }
 @media (hover:hover) and (pointer:fine) {
-  #concepts .concept-caption { opacity:0; }
+  #concepts .concept-caption { opacity:0; visibility:hidden; }
   #concepts .reel:not(.dragging) .tile:hover .concept-stage { background:var(--page-surface); }
   #concepts .reel:not(.dragging) .tile:hover .concept-image {
     transform:scale(1.08);
     border-radius:16px;
   }
-  #concepts .reel:not(.dragging) .tile:is(:hover,:focus-visible) .concept-caption { opacity:1; }
+  #concepts .reel:not(.dragging) .tile:hover .concept-caption,
+  #concepts .reel:not(.dragging):not(:has(.tile:hover)) .tile:focus-visible .concept-caption { opacity:1; visibility:visible; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  #concepts .concept-stage { transition:background-color 240ms ease; }
-  #concepts .concept-image { transition:transform 320ms cubic-bezier(.22,1,.36,1),border-radius 240ms ease; }
-  #concepts .concept-caption { transition:opacity 180ms ease; }
+  #concepts .reel:not(.dragging):not(:has(.tile:hover)) .tile:focus-visible .concept-stage { transition:background-color 240ms ease; }
+  #concepts .reel:not(.dragging):not(:has(.tile:hover)) .tile:focus-visible .concept-image { transition:transform 320ms cubic-bezier(.22,1,.36,1),border-radius 240ms ease; }
+  #concepts .reel:not(.dragging):not(:has(.tile:hover)) .tile:focus-visible .concept-caption { transition:opacity 180ms ease; }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #concepts .reel:not(.dragging) .tile:hover .concept-stage { transition:background-color 240ms ease; }
+  #concepts .reel:not(.dragging) .tile:hover .concept-image { transition:transform 320ms cubic-bezier(.22,1,.36,1),border-radius 240ms ease; }
+  #concepts .reel:not(.dragging) .tile:hover .concept-caption { transition:opacity 180ms ease; }
 }
 
 #about .badge-wrap { min-height:456px; }
