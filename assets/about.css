@@ -13,9 +13,9 @@
   --cta-bg: #111111;
 
   /* Шрифты проекта */
-  --font-display: Onest,sans-serif;
+  --font-display: "Golos Text", "Golos Text Placeholder", sans-serif;
   --font-accent: "Playfair Display", "Playfair Display Placeholder", serif;
-  --font-body: Onest,sans-serif;
+  --font-body: "Roboto", "Roboto Placeholder", sans-serif;
   --font-button: "Onest", "Onest Placeholder", sans-serif;
 
   /* Сетка */
@@ -34,7 +34,7 @@
   background: var(--bg-page);
   color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.3;
   -webkit-font-smoothing: antialiased;
 }
@@ -93,11 +93,11 @@
   color: var(--accent);
 }
 .about .body {
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.3;
 }
 .about .name {
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.3;
   font-weight: 500;
 }
@@ -156,7 +156,7 @@
   border-radius: 999px;
   border: 1px solid transparent;
   font-family: var(--font-button);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 300;
   line-height: 1;
   text-decoration: none;
@@ -214,7 +214,7 @@
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.3;
   font-weight: 500;
   color: var(--text-primary);
@@ -645,6 +645,6 @@ html.js .about .hero.is-visible .hero__photo {
 }
 @media (min-width: 1200px) and (max-width: 1439.98px) {
   .about .stats--words .stat__num {
-    font-size: 20px;
+    font-size: 22px;
   }
 }
