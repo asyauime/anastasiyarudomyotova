@@ -3618,6 +3618,17 @@ for (const button of document.querySelectorAll('[data-ui-button="primary"]')) {
   let resumeAt = 0;
   const fineHover = matchMedia("(any-hover: hover) and (any-pointer: fine)");
   const pauseBriefly = () => { resumeAt = performance.now() + 2000; };
+  let hoverSince = null;
+  const hoverDelay = 700;
+  function endHover(now = performance.now()) {
+    if (hoverSince !== null && now - hoverSince >= hoverDelay) pauseBriefly();
+    hoverSince = null;
+  }
+  function hoverPaused(now) {
+    if (!fineHover.matches || !reel.matches(':hover')) { endHover(now); return false; }
+    if (hoverSince === null) hoverSince = now;
+    return now - hoverSince >= hoverDelay;
+  }
   let drag = null;
   let ignoreClick = false;
   const editing = () => document.documentElement.matches('.review-edit,.review-pick');
@@ -3646,7 +3657,7 @@ for (const button of document.querySelectorAll('[data-ui-button="primary"]')) {
       moveTo(reel.scrollLeft);
     }
   }, {passive:true});
-  reel.addEventListener('pointerleave', pauseBriefly);
+  reel.addEventListener('pointerleave', () => endHover());
   reel.addEventListener('focusout', event => { if (!reel.contains(event.relatedTarget)) pauseBriefly(); });
   reel.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || editing()) return;
@@ -3724,9 +3735,10 @@ for (const button of document.querySelectorAll('[data-ui-button="primary"]')) {
   function tick(now) {
     const elapsed = Math.min(50, now - (last || now));
     last = now;
+    const hoveredLongEnough = hoverPaused(now);
     if (cycle && visible && !paused && !reducedMotion.matches && !drag && !editing() &&
         !document.hidden && !document.querySelector('dialog[open]') && now >= resumeAt &&
-        !(fineHover.matches && reel.matches(':hover')) && !reel.matches(':focus-visible,:has(:focus-visible)')) {
+        !hoveredLongEnough && !reel.matches(':focus-visible,:has(:focus-visible)')) {
       remainder += elapsed * .027;
       const step = Math.floor(remainder);
       if (step) { moveTo(reel.scrollLeft + step); remainder -= step; }
